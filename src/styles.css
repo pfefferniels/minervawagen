@@ -1,0 +1,173 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #f8f8f8;
+  color: #333;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 13px;
+  user-select: none;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: #ffffff;
+  border-bottom: 1px solid #ddd;
+  flex-wrap: wrap;
+}
+
+.toolbar h1 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #333;
+}
+
+.toolbar button {
+  background: #f0f0f0;
+  color: #333;
+  border: 1px solid #ccc;
+  padding: 6px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.toolbar button:hover:not(:disabled) {
+  background: #e4e4e4;
+}
+
+.toolbar button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.toolbar .status {
+  margin-left: auto;
+  color: #888;
+  font-size: 12px;
+}
+
+.piano-roll-wrap {
+  flex: 1;
+  overflow: auto;
+  background: #f4f4f4;
+}
+
+.piano-roll {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto 1fr;
+}
+
+.ruler-corner {
+  background: #fafafa;
+  border-right: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+}
+
+.time-ruler {
+  position: relative;
+  background: #fafafa;
+  border-bottom: 1px solid #ddd;
+}
+
+.keyboard {
+  position: relative;
+  background: #fafafa;
+  border-right: 1px solid #ddd;
+}
+
+.key {
+  display: flex;
+  align-items: center;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.key:hover {
+  filter: brightness(0.95);
+}
+
+.grid {
+  position: relative;
+  cursor: crosshair;
+}
+
+.note-block {
+  position: absolute;
+  background: #222;
+  border: none;
+  border-radius: 0;
+  cursor: grab;
+}
+
+.note-block.selected {
+  background: #4a90d9;
+}
+
+.note-block .resize-handle {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 6px;
+  height: 100%;
+  cursor: ew-resize;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #888;
+}
+
+/* Touch / small-screen adaptations */
+@media (pointer: coarse) {
+  .toolbar {
+    gap: 8px;
+    padding: 8px 10px;
+  }
+
+  .toolbar button {
+    padding: 10px 16px;
+    font-size: 15px;
+    min-height: 44px;
+  }
+
+  .toolbar .status {
+    width: 100%;
+    margin-left: 0;
+    font-size: 11px;
+  }
+
+  .note-block .resize-handle {
+    width: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .toolbar h1 {
+    font-size: 13px;
+  }
+
+  .toolbar .status {
+    width: 100%;
+    margin-left: 0;
+  }
+}
